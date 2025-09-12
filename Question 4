@@ -1,0 +1,21 @@
+import java.util.Scanner;
+
+public class ScholarshipEligibility {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter student's age: ");
+        int age = scanner.nextInt();
+        System.out.print("Enter student's GPA: ");
+        double gpa = scanner.nextDouble();
+        String eligibilityStatus;
+        if (age >= 18 && gpa >= 3.0) {
+            eligibilityStatus = "Eligible for Scholarship";
+        } else if (gpa >= 3.5 && age < 18) {
+            eligibilityStatus = "Special Scholarship Consideration";
+        } else {
+            eligibilityStatus = "Not Eligible";
+        }
+        System.out.println("Scholarship Eligibility Status: " + eligibilityStatus);
+        scanner.close();
+    }
+}
