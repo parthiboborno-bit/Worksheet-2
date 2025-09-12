@@ -1,0 +1,50 @@
+import java.util.Scanner;
+
+public class DateValidator {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter year: ");
+        int year = scanner.nextInt();
+        System.out.print("Enter month (1-12): ");
+        int month = scanner.nextInt();
+        System.out.print("Enter day: ");
+        int day = scanner.nextInt();
+        if (isValidDate(year, month, day)) {
+            System.out.println("The entered date is valid.");
+        } else {
+            System.out.println("The entered date is invalid.");
+        }
+        scanner.close();
+    }
+    private static boolean isLeapYear(int year) {
+        return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+    }
+    private static boolean isValidDate(int year, int month, int day) {
+        if (year < 1) {
+            return false;
+        }
+        if (month < 1 || month > 12) {
+            return false;
+        }
+        if (day < 1 || day > 31) {
+            return false;
+        }
+        int maxDaysInMonth;
+        switch (month) {
+            case 2:
+                maxDaysInMonth = isLeapYear(year) ? 29 : 28;
+                break;
+            case 4:
+            case 6:
+            case 9:
+            case 11:
+                maxDaysInMonth = 30;
+                break;
+            default:
+                maxDaysInMonth = 31;
+                break;
+        }
+        return day <= maxDaysInMonth;
+    }
+}
